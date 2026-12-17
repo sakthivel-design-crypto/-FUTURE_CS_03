@@ -1,0 +1,70 @@
+# API Security Risk Classification Report
+
+## 1. Project Details
+- Project: API Security Risk Analysis
+- API: JSONPlaceholder
+- Endpoint: GET /posts/1
+- Testing Tool: Postman
+- Assessment Type: Read-only
+
+## 2. Risk Assessment Table
+
+| Finding | Severity | Business Impact | Remediation |
+|---|---|---|---|
+| X-Powered-By: Express | Low (Informational) | Reveals server technology, which may help attackers identify the technology stack. No direct exploit was established. | Disable unnecessary technology-identification headers in production. |
+| CORS headers require review | Not rated – insufficient evidence | Incorrect CORS configuration could expose data to untrusted websites. The inspected response does not establish this issue. | Review the complete CORS policy and allow only trusted origins where required. |
+| No Auth | Not a finding – expected behavior | Public demo data is intentionally accessible without authentication. | Require authentication for private production resources. |
+| Rate-limit headers observed | Informational | Headers expose quota-related information. Actual rate-limit enforcement was not verified. | Configure and monitor appropriate rate limits. |
+| No obvious sensitive data observed | No issue observed | No obvious credentials or tokens were exposed in the inspected response. | Continue reviewing API responses for unnecessary sensitive data. |
+
+## 3. Detailed Risk Analysis
+
+### Finding 1: Server Technology Disclosure
+Severity: Low (Informational)
+
+Evidence: X-Powered-By: Express
+
+Business Impact:
+Technology disclosure may provide attackers with information about the server environment. It does not independently prove that the server is vulnerable.
+
+Remediation:
+Disable the X-Powered-By header in production environments.
+
+### Finding 2: CORS Configuration Review
+Severity: Not rated – insufficient evidence
+
+Evidence:
+- Access-Control-Allow-Credentials: true
+- Access-Control-Allow-Origin: Not found in the inspected response
+
+Business Impact:
+An incorrectly configured CORS policy could allow untrusted websites to access resources through a user's browser.
+
+Remediation:
+Review CORS configuration and explicitly allow trusted origins where cross-origin access is needed.
+
+### Finding 3: Rate Limit Configuration Review
+Severity: Not rated – insufficient evidence
+
+Evidence:
+Rate-limit-related headers were present in the response.
+
+Business Impact:
+Insufficient rate limiting on a production API could increase the risk of automated abuse and service disruption.
+
+Remediation:
+Apply suitable rate limits and monitor unusual request patterns.
+
+## 4. Overall Risk Summary
+- Low: 1 informational observation.
+- Medium: No confirmed findings.
+- High: No confirmed findings.
+- Requires further review: CORS and rate-limit enforcement.
+
+These classifications are based only on the inspected response and limited read-only testing.
+
+## 5. Conclusion
+The assessment identified one low-severity informational observation and two configuration areas requiring further review. No confirmed exploitable vulnerability was established.
+
+## 6. Testing Scope
+Only read-only GET requests were performed against the public JSONPlaceholder demo API. No exploitation, authentication bypass, unauthorized access, or high-volume testing was conducted.

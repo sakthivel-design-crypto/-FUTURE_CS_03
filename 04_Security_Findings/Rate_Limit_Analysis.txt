@@ -1,0 +1,35 @@
+# API Rate Limit Security Analysis
+
+## 1. API Details
+- API: JSONPlaceholder
+- Endpoint: GET /posts/1
+- HTTP Method: GET
+- HTTP Status: 200 OK
+- Response Time: 65 ms
+
+## 2. Observed Rate Limit Headers
+
+| Header | Observed Value |
+|---|---|
+| x-ratelimit-limit | 3600000 |
+| x-ratelimit-remaining | 3598999 |
+| x-ratelimit-reset | 1760812826 |
+| cf-cache-status | HIT |
+
+## 3. Analysis
+The API response included rate-limit-related headers. These headers provide information about request limits and remaining quota.
+
+However, a single response is insufficient to verify the actual rate-limiting policy or determine whether rate limiting is effectively enforced.
+
+## 4. Security Recommendations
+- Configure appropriate request limits for production APIs.
+- Apply rate limits based on user, API key, or client identity where appropriate.
+- Return suitable HTTP 429 responses when request limits are exceeded.
+- Monitor unusual request patterns.
+- Avoid relying only on client-side rate limiting.
+
+## 5. Conclusion
+Rate-limit-related headers were observed in the API response. No rate-limit bypass or confirmed rate-limiting vulnerability was tested or established.
+
+## 6. Testing Scope
+Only normal read-only GET requests were performed. No high-volume requests or stress testing was conducted.

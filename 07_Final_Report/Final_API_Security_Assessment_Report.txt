@@ -1,0 +1,101 @@
+# API SECURITY RISK ANALYSIS
+## Final Assessment Report
+
+### 1. Introduction
+This project evaluates selected API security characteristics using Postman. The assessment uses JSONPlaceholder, a public demo REST API, to understand API requests, responses, HTTP headers, authentication configuration, CORS-related headers, rate-limit information, and possible sensitive information exposure.
+
+### 2. Objective
+- Understand REST API communication.
+- Inspect API responses and HTTP status codes.
+- Review security-related response headers.
+- Observe authentication and authorization configuration.
+- Identify potential security concerns.
+- Document observations and recommendations.
+
+### 3. Tools Used
+- Postman – API request and response analysis.
+- JSONPlaceholder – Public demo REST API.
+- Windows Notepad – Report documentation.
+- Git and GitHub – Project version control and publication.
+
+### 4. API Tested
+- API Name: JSONPlaceholder
+- Endpoint: https://jsonplaceholder.typicode.com/posts/1
+- HTTP Method: GET
+- Request Type: Read-only
+- Observed HTTP Status: 200 OK
+- Observed Response Time: 63–65 ms
+
+### 5. API Response Analysis
+The API returned a JSON response containing:
+- userId
+- id
+- title
+- body
+
+The response was successfully received and displayed in Postman.
+
+### 6. Security Header Analysis
+The following response headers were observed:
+- Content-Type: application/json; charset=utf-8
+- Access-Control-Allow-Credentials: true
+- Cache-Control: max-age=43200
+- Pragma: no-cache
+- X-Content-Type-Options: nosniff
+- X-Powered-By: Express
+- Vary: Origin, Accept-Encoding
+
+The X-Content-Type-Options header provides a positive security configuration. The X-Powered-By header reveals server technology and may be disabled in production.
+
+### 7. CORS Analysis
+Access-Control-Allow-Credentials was observed with the value true. Access-Control-Allow-Origin was not found in the inspected response.
+
+These observations alone do not confirm a CORS vulnerability. Further authorized review of the complete CORS configuration would be required.
+
+### 8. Authentication and Authorization Analysis
+Postman's Authorization type was set to No Auth. The endpoint returned sample post data without authentication.
+
+This is expected behavior for the selected public demo API. It does not establish an authentication or authorization vulnerability.
+
+### 9. Rate Limit Analysis
+The following headers were observed:
+- x-ratelimit-limit: 3600000
+- x-ratelimit-remaining: 3598999
+- x-ratelimit-reset: 1760812826
+
+These values provide rate-limit-related information. A single response cannot verify actual rate-limit enforcement.
+
+### 10. Sensitive Information Analysis
+The inspected response contained ordinary sample post fields. No obvious passwords, API keys, or access tokens were observed.
+
+This assessment applies only to the inspected endpoint and response.
+
+### 11. Risk Classification
+- X-Powered-By: Express – Informational.
+- CORS-related headers – Needs further review.
+- No Auth – Expected behavior for a public demo API.
+- Rate-limit headers – Informational; enforcement not verified.
+- Sensitive information – No obvious exposure observed in the inspected response.
+
+### 12. Recommendations
+1. Disable unnecessary server-identification headers in production.
+2. Configure CORS to allow only trusted origins where required.
+3. Apply authentication and authorization to private API resources.
+4. Configure appropriate rate limits.
+5. Avoid returning sensitive information in API responses.
+6. Review security headers before production deployment.
+7. Conduct further security testing only with explicit authorization.
+
+### 13. Testing Scope and Limitations
+Only normal, read-only GET requests were performed against the public demo API. No exploitation, unauthorized access attempts, high-volume requests, or destructive tests were conducted.
+
+The assessment is limited to the inspected endpoint and available response information. It is not a complete security audit.
+
+### 14. Conclusion
+The API returned a successful HTTP 200 response. The assessment documented API response details, security-related headers, CORS observations, authentication configuration, rate-limit information, and response data.
+
+Some configuration observations were identified for further review. No confirmed security vulnerability was established through the limited testing performed.
+
+### 15. Reference
+JSONPlaceholder: https://jsonplaceholder.typicode.com/
+Postman: https://www.postman.com/

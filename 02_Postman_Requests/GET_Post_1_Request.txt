@@ -1,0 +1,37 @@
+# Postman API Request Documentation
+
+## 1. Request Information
+API: JSONPlaceholder  
+Request Name: GET Post 1  
+HTTP Method: GET  
+Request URL: https://jsonplaceholder.typicode.com/posts/1
+
+## 2. Request Configuration
+Authorization: No Auth  
+Headers: No custom request headers added  
+Request Body: None
+
+## 3. Response Details
+HTTP Status: 200 OK  
+Response Format: JSON  
+Observed Response Time: Approximately 63–65 ms
+
+## 4. Response Data
+The API returned a sample post containing:
+- userId
+- id
+- title
+- body
+
+## 5. Testing Performed
+- Sent a normal GET request using Postman.
+- Checked the HTTP status code.
+- Inspected the JSON response body.
+- Reviewed response headers.
+- Observed the authorization configuration.
+
+## 6. Testing Limitations
+Only a normal read-only GET request was performed. No unauthorized access attempts, exploitation, destructive requests, or high-volume testing were conducted.
+
+## 7. Result
+The selected endpoint returned HTTP 200 OK with a JSON response during the test.

@@ -1,0 +1,41 @@
+# API Documentation
+
+## 1. API Overview
+API Name: JSONPlaceholder  
+API Type: REST API  
+Base URL: https://jsonplaceholder.typicode.com  
+Purpose: Public fake REST API for testing and learning.
+
+## 2. Tested Endpoint
+Endpoint: /posts/1  
+Full URL: https://jsonplaceholder.typicode.com/posts/1  
+HTTP Method: GET  
+Description: Retrieves a sample post.
+
+## 3. Request Details
+Method: GET  
+Authentication: No Auth  
+Request Body: Not required  
+Content Type: Not applicable for this GET request.
+
+## 4. Expected Response
+HTTP Status: 200 OK
+
+Response Format: JSON
+
+Response Fields:
+- userId
+- id
+- title
+- body
+
+## 5. Security Testing Scope
+- HTTP response inspection
+- Security header review
+- CORS-related header observation
+- Authentication configuration review
+- Rate-limit header observation
+- Sensitive information review
+
+## 6. Limitations
+This documentation covers only the selected public demo endpoint. It does not represent a complete assessment of the entire API.

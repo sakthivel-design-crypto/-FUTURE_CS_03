@@ -1,0 +1,35 @@
+# API Authentication and Authorization Analysis
+
+## 1. API Details
+- API: JSONPlaceholder
+- Endpoint: GET /posts/1
+- HTTP Method: GET
+- HTTP Status: 200 OK
+- Response Time: 65 ms
+
+## 2. Authentication Observation
+- Authorization Type: No Auth
+- No authentication credentials were configured in the Postman request.
+
+## 3. Authorization Observation
+The endpoint returned sample post data without requiring credentials. JSONPlaceholder is a public demo API designed for testing. Therefore, this behavior is expected and is not considered a confirmed authorization vulnerability.
+
+## 4. Additional Header Observations
+- x-ratelimit-limit: 3600000
+- x-ratelimit-remaining: 3598999
+- server: cloudflare
+- cf-cache-status: HIT
+
+These headers provide information about rate limiting and the server infrastructure.
+
+## 5. Security Recommendations
+- Require authentication for private or sensitive API resources.
+- Implement authorization checks for each protected resource.
+- Apply suitable rate limits to production APIs.
+- Avoid exposing unnecessary server information.
+
+## 6. Conclusion
+The inspected public demo endpoint does not require authentication. This is expected for the selected testing service. No confirmed authentication or authorization vulnerability was established.
+
+## 7. Testing Scope
+Only a read-only GET request was performed. No credentials, tokens, or unauthorized access attempts were used.

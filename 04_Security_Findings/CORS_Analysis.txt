@@ -1,0 +1,27 @@
+# CORS Security Analysis
+
+## 1. API Details
+- API: JSONPlaceholder
+- Endpoint: GET /posts/1
+- HTTP Status: 200 OK
+
+## 2. Observed Headers
+- Access-Control-Allow-Credentials: true
+- Access-Control-Allow-Origin: Not Found
+
+## 3. Observation
+The response included the Access-Control-Allow-Credentials header with the value true. However, the Access-Control-Allow-Origin header was not present in the inspected response headers.
+
+## 4. Security Assessment
+The absence of Access-Control-Allow-Origin in this response does not establish a CORS vulnerability. Additional browser-based testing and a review of the complete CORS configuration would be required.
+
+## 5. Recommendation
+- Configure CORS with explicitly trusted origins where cross-origin access is required.
+- Avoid allowing untrusted origins when credentials are enabled.
+- Review CORS settings for sensitive endpoints.
+
+## 6. Conclusion
+A CORS-related configuration observation was identified. No confirmed CORS vulnerability was established from this read-only test.
+
+## 7. Testing Scope
+Only a normal GET request was performed. No unauthorized access or exploitation was attempted.

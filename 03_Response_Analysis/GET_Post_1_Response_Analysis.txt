@@ -1,0 +1,38 @@
+# API Response Analysis – GET /posts/1
+
+## 1. API Details
+- API: JSONPlaceholder
+- Endpoint: https://jsonplaceholder.typicode.com/posts/1
+- HTTP Method: GET
+- Status Code: 200 OK
+- Response Time: 63 ms
+
+## 2. Response Analysis
+The API successfully returned a JSON response containing:
+- userId
+- id
+- title
+- body
+
+The response contains sample post information in JSON format.
+
+## 3. Security Header Observations
+- Content-Type: application/json; charset=utf-8
+- Access-Control-Allow-Credentials: true
+- Cache-Control: max-age=43200
+- Pragma: no-cache
+- X-Content-Type-Options: nosniff
+- X-Powered-By: Express
+- Vary: Origin, Accept-Encoding
+
+## 4. Security Observations
+1. X-Content-Type-Options is set to nosniff, which is a positive security configuration.
+2. X-Powered-By reveals that the server uses Express. Disabling this header in production can reduce technology disclosure.
+3. Access-Control-Allow-Credentials is true. The Access-Control-Allow-Origin value must also be checked before assessing CORS security.
+4. Cache-related headers should be reviewed according to the sensitivity of the API data.
+
+## 5. Conclusion
+The GET request completed successfully with HTTP 200 OK. The API returned the expected JSON data. Some security-related headers were observed and documented. No confirmed vulnerability was established from this request alone.
+
+## 6. Testing Scope
+Only a read-only GET request was performed against the public demo API. No exploitation or unauthorized access testing was conducted.
